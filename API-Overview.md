@@ -1,5 +1,7 @@
 # API Overview
 
+**Status**: In progress
+
 ## Common things
 
 ### Response format
@@ -9,83 +11,72 @@
 #### XML (planned)
 `Accept: application/xml`
 
-### API versions (2 discuss)
+### API versions
 #### URI-based
 `GET /v1/someaction`
 
-`GET /v2/anotheraction`
-
-#### Header-based
-`Accept: application/ecapi1+json`
-
-`Accept: application/ecapi2+xml`
+`GET /v2/sameaction`
 
 ## Structure
 
 ### Global
 #### Get catalog structure (for navigation)
-`GET /catalog`
+`GET /v1/categories/{parent category id}`
 
 ### Search/Browse subsystem
-#### Get product list for category/search
-`GET /products`
+#### Get product list for category
+`GET /v1/products/category/{category id}`
 
-#### Get metadata for category/search (refinements, sorting etc)
-`GET /products/meta`
-
-#### Get static content for category/search
-`GET /products/content`
+#### Get product list by search
+`GET /v1/products/search/{query}`
 
 #### Get search suggestions
-`GET /products/suggest/{term}`
+`GET /v1/suggestions/{term}`
 
 ### Product subsystem
 #### Get product information
-`GET /product/{pid}/{qty}`
+`GET /v1/product/{pid}`
 
 ### Cart subsystem
 #### Get cart
-`GET /cart`
+`GET /v1/cart`
 
-#### Add product to cart
-`PUT /cart/product/{id}/{qty}`
-
-#### Update product in cart
-`PUT /cart/product/{id}/{qty}`
+#### Add or update product to cart
+`PUT /v1/cart/product/{id}/{qty}`
 
 #### Remove product from cart
-`DELETE /cart/product/{id}`
+`DELETE /v1/cart/product/{id}`
 
 #### Apply coupon
-`PUT /cart/coupon/{id}`
+`PUT /v1/cart/coupon/{id}`
 
 #### Remove coupon
-`DELETE /cart/coupon/{id}`
+`DELETE /v1/cart/coupon/{id}`
 
 ### Checkout subsystem
 #### Create order
-`POST /order`
+`POST /v1/order`
 
 ### Recommendations subsystem
 #### Get recommendations for a product
-`GET /recommendations/product/{id}`
+`GET /v1/recommendations/{type}/product/{id}`
 
 #### Get recommendations for a cart
-`GET /recommendations/cart`
+`GET /v1/recommendations/{type}/cart`
 
 ### My Account subsystem
 #### Account
 ##### Create an account
-`POST /account/create`
+`POST /v1/account/create`
 
 ##### Remove an account
-`DELETE /account/{id}`
+`DELETE /v1/account/{id}`
 
 ##### Update a profile
-`PUT /account/profile`
+`PUT /v1/account/profile`
 
 ##### Reset password
-`POST /account/reset`
+`POST /v1/account/reset`
 
 #### Authentication
 Isn't clear enough yet.
@@ -102,10 +93,10 @@ Read:
 
 #### Wishlist
 ##### Get a wishlist
-`GET /wishlist`
+`GET /v1/wishlist`
 
 ##### Add a product to a wishlist
-`PUT /wishlist/{id}`
+`PUT /v1/wishlist/product/{id}`
 
 ##### Remove a product from a wishlist
-`DELETE /wishlist/{id}`
+`DELETE /v1/wishlist/product/{id}`
