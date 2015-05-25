@@ -3,13 +3,24 @@
 **Status**: In progress
 
 ## Common things
+### Request format
+#### URI
+##### API version
+`GET /v1/someaction`
 
-### Response format
-#### JSON
+`GET /v2/sameaction`
+
+#### Headers
+##### Applicable response format
 `Accept: application/json`
 
-#### XML (planned)
-`Accept: application/xml`
+`Accept: application/xml` (some day)
+
+#### Body
+Each POST/PUT request contains JSON that describes object to be created/updated. Will be described for each applicable request.
+
+### Response format
+TBD. Possibly [JSON-API](http://jsonapi.org) structure will be used
 
 ### API versions
 #### URI-based
@@ -24,25 +35,36 @@
 `GET /v1/categories/{parent category id}`
 
 ### Search/Browse subsystem
-#### Get product list for category
-`GET /v1/products/category/{category id}`
-
 #### Get product list by search
 `GET /v1/products/search/{query}`
 
-#### Get search suggestions
-`GET /v1/suggestions/{term}`
-
 ### Product subsystem
 #### Get product information
-`GET /v1/product/{pid}`
+`GET /v1/products/{pid}`
 
-### Cart subsystem
+#### Get product list for category
+`GET /v1/products/category/{category id}`
+
+### Search subsystem
+#### Search for product
+`GET /v1/search/products/{query}/offset/{offset}/limit/{limit}`
+
+#### Search for content
+`GET /v1/search/content/{query}/offset/{offset}/limit/{limit}`
+
+#### Search everywhere
+`GET /v1/search/{all}/{query}/offset/{offset}/limit/{limit}`
+
+#### Get search suggestions
+`GET /v1/search/suggestions/{term}/{quantity}`
+
+### Cart/Checkout subsystem
 #### Get cart
 `GET /v1/cart`
 
 #### Add or update product to cart
-`PUT /v1/cart/product/{id}/{qty}`
+`PUT /v1/cart/product/{id}/{quantity}`
+Updates number of product items in cart using REPLACE approach. New quantity replaces the existing one. 
 
 #### Remove product from cart
 `DELETE /v1/cart/product/{id}`
@@ -53,9 +75,32 @@
 #### Remove coupon
 `DELETE /v1/cart/coupon/{id}`
 
-### Checkout subsystem
+#### Get available shipping methods
+`GET /v1/cart/shippingmethods`
+
+#### Choose a shipping methods
+`PUT /v1/cart/shippingmethods/{id}`
+
+#### Get available payment methods
+`GET /v1/cart/paymentmethods`
+
+#### Get available payment methods
+`PUT /v1/cart/paymentmethods/{id}`
+
+### Orders subsystem
 #### Create order
-`POST /v1/order`
+`POST /v1/orders`
+
+_Order object format is TBD._
+
+#### Get orders list
+`GET /v1/orders`
+
+#### Get order details
+`GET /v1/orders/{id}`
+
+#### Cancel order
+`DELETE /v1/orders/{id}`
 
 ### Recommendations subsystem
 #### Get recommendations for a product
@@ -67,36 +112,46 @@
 ### My Account subsystem
 #### Account
 ##### Create an account
-`POST /v1/account/create`
+`POST /v1/accounts`
+
+_Account object format is TBD._
+
+##### Get account details
+`GET /v1/accounts/{id}`
 
 ##### Remove an account
-`DELETE /v1/account/{id}`
+`DELETE /v1/accounts/{id}`
 
-##### Update a profile
-`PUT /v1/account/profile`
+##### Update an account
+`PUT /v1/accounts/{id}` or `PATCH /v1/accounts/{id}`
+
+_Account object format is TBD._
 
 ##### Reset password
-`POST /v1/account/reset`
+`POST /v1/accounts/{id}/password/reset`
+
+_Reset password object format is TBD._
+
+##### Update password
+`POST /v1/accounts/{id}/password/update`
+
+_Update password object format is TBD._
 
 #### Authentication
-Isn't clear enough yet.
-
-Read:
-- http://stackoverflow.com/questions/319530/restful-authentication
-- http://www.berenddeboer.net/rest/authentication.html
-- http://broadcast.oreilly.com/2009/12/principles-for-standardized-rest-authentication.html
-- http://blog.synopse.info/post/2011/05/24/How-to-implement-RESTful-authentication
 
 ##### Sign in
-##### Sign out
+`PUT /v1/accounts/{id}/login`
 
+##### Sign out
+`PUT /v1/accounts/{id}/logout`
 
 #### Wishlist
 ##### Get a wishlist
-`GET /v1/wishlist`
+`GET /v1/wishlists/{id}`
 
-##### Add a product to a wishlist
-`PUT /v1/wishlist/product/{id}`
+##### Add/Update a product/quantity to a wishlist
+`PUT /v1/wishlists/{id}/product/{id}/{quantity}`
+Updates number of product items in a wishlist using REPLACE approach. New quantity replaces the existing one. 
 
 ##### Remove a product from a wishlist
-`DELETE /v1/wishlist/product/{id}`
+`DELETE /v1/wishlist/{id}/product/{id}`
