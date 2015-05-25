@@ -64,6 +64,7 @@ TBD. Possibly [JSON-API](http://jsonapi.org) structure will be used
 
 #### Add or update product to cart
 `PUT /v1/cart/product/{id}/{quantity}`
+
 Updates number of product items in cart using REPLACE approach. New quantity replaces the existing one. 
 
 #### Remove product from cart
@@ -151,6 +152,7 @@ _Update password object format is TBD._
 
 ##### Add/Update a product/quantity to a wishlist
 `PUT /v1/wishlists/{id}/product/{id}/{quantity}`
+
 Updates number of product items in a wishlist using REPLACE approach. New quantity replaces the existing one. 
 
 ##### Remove a product from a wishlist
