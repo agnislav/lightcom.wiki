@@ -31,129 +31,125 @@ TBD. Possibly [JSON-API](http://jsonapi.org) structure will be used
 ## Structure
 
 ### Global
-#### Get catalog structure (for navigation)
+#### Get catalog structure (v1)
 `GET /v1/categories/{parent category id}`
 
-### Search/Browse subsystem
-#### Get product list by search
-`GET /v1/products/search/{query}`
-
-### Product subsystem
+### Product subsystem (v1)
 #### Get product information
 `GET /v1/products/{pid}`
 
-#### Get product list for category
+#### Get product list for category (v1)
 `GET /v1/products/category/{category id}`
 
 ### Search subsystem
-#### Search for product
+#### Search for product (v2)
 `GET /v1/search/products/{query}/offset/{offset}/limit/{limit}`
 
-#### Search for content
+#### Search for content (v3+)
 `GET /v1/search/content/{query}/offset/{offset}/limit/{limit}`
 
-#### Search everywhere
+#### Search everywhere (v3+)
 `GET /v1/search/{all}/{query}/offset/{offset}/limit/{limit}`
 
-#### Get search suggestions
+#### Get search suggestions (v3+)
 `GET /v1/search/suggestions/{term}/{quantity}`
 
 ### Cart/Checkout subsystem
-#### Get cart
+#### Get cart (v1)
 `GET /v1/cart`
 
-#### Add or update product to cart
+#### Add or update product to cart (v1)
 `PUT /v1/cart/product/{id}/{quantity}`
 
 Updates number of product items in cart using REPLACE approach. New quantity replaces the existing one. 
 
-#### Remove product from cart
+#### Remove product from cart (v1)
 `DELETE /v1/cart/product/{id}`
 
-#### Apply coupon
+#### Apply coupon (v3+)
 `PUT /v1/cart/coupon/{id}`
 
-#### Remove coupon
+#### Remove coupon (v3+)
 `DELETE /v1/cart/coupon/{id}`
 
-#### Get available shipping methods
+#### Get available shipping methods (v2+)
 `GET /v1/cart/shippingmethods`
 
-#### Choose a shipping methods
+#### Choose a shipping methods (v2+)
 `PUT /v1/cart/shippingmethods/{id}`
 
-#### Get available payment methods
+#### Get available payment methods (v2+)
 `GET /v1/cart/paymentmethods`
 
-#### Get available payment methods
+#### Get available payment methods (v2+)
 `PUT /v1/cart/paymentmethods/{id}`
 
 ### Orders subsystem
-#### Create order
+#### Create order (v1)
 `POST /v1/orders`
 
 _Order object format is TBD._
 
-#### Get orders list
+#### Get orders list (v2+)
 `GET /v1/orders`
 
-#### Get order details
-`GET /v1/orders/{id}`
+#### Get order details (v1)
+`GET /v1/orders/{id}/{email}`
 
 #### Cancel order
-`DELETE /v1/orders/{id}`
+`DELETE /v1/orders/{id}` (v1)
 
 ### Recommendations subsystem
-#### Get recommendations for a product
+#### Get recommendations for a product (v3+)
 `GET /v1/recommendations/{type}/product/{id}`
 
-#### Get recommendations for a cart
+#### Get recommendations for a cart (v3+)
 `GET /v1/recommendations/{type}/cart`
 
 ### My Account subsystem
 #### Account
-##### Create an account
+##### Create an account (v2+)
 `POST /v1/accounts`
 
 _Account object format is TBD._
 
-##### Get account details
+##### Get account details (v2+)
 `GET /v1/accounts/{id}`
 
-##### Remove an account
+##### Remove an account (v2+)
 `DELETE /v1/accounts/{id}`
 
-##### Update an account
+##### Update an account (v2+)
 `PUT /v1/accounts/{id}` or `PATCH /v1/accounts/{id}`
 
 _Account object format is TBD._
 
-##### Reset password
+##### Reset password (v2+)
 `POST /v1/accounts/{id}/password/reset`
 
 _Reset password object format is TBD._
 
-##### Update password
+##### Update password (v2+)
 `POST /v1/accounts/{id}/password/update`
 
 _Update password object format is TBD._
 
 #### Authentication
 
-##### Sign in
+##### Sign in (v2+)
 `PUT /v1/accounts/{id}/login`
 
-##### Sign out
+##### Sign out (v2+)
 `PUT /v1/accounts/{id}/logout`
 
 #### Wishlist
-##### Get a wishlist
+##### Get a wishlist (v3+)
 `GET /v1/wishlists/{id}`
 
-##### Add/Update a product/quantity to a wishlist
+##### Add/Update a product/quantity to a wishlist (v3+)
 `PUT /v1/wishlists/{id}/product/{id}/{quantity}`
 
 Updates number of product items in a wishlist using REPLACE approach. New quantity replaces the existing one. 
 
-##### Remove a product from a wishlist
+##### Remove a product from a wishlist (v3+)
 `DELETE /v1/wishlist/{id}/product/{id}`
